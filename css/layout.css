@@ -1,3 +1,11 @@
+.section03 .btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 100px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
 body {
   font-family: "Cormorant Garamond";
 }
@@ -332,20 +340,26 @@ body {
   margin-right: 150px;
 }
 .section03 .br-image02 {
-  margin-left: -130px;
+  margin-left: -120px;
 }
 .section03 .formula02 {
   margin-left: 130px;
 }
-
-.btn {
+.section03 .btn {
   font-size: 25px;
-  font-weight: 0;
+  font-weight: 400;
   padding: 10px 10px;
   font-family: "Pretendard";
   display: inline-flex;
   align-items: center;
-  border-radius: 100px;
   border: 1px solid #333;
+  color: #333;
+  background-color: transparent;
   transform: translateY(50px);
+  transition: 0.3s;
+}
+.section03 .btn:hover {
+  background-color: #000;
+  color: #fff;
+  border-color: #000;
 }
