@@ -5,13 +5,27 @@ body {
 .header {
   font-family: "Pretendard";
   position: fixed;
-  top: 30px;
+  top: 0;
   left: 0;
   width: 100%;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  z-index: 99;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &:has(.gnb .list > li:first-child:hover)::before {
+    height: 180px;
+  }
 
   .logo {
     position: absolute;
@@ -24,9 +38,53 @@ body {
       align-items: center;
       gap: 60px;
 
-      li {
+      > li {
+        position: relative;
         font-size: 16px;
         font-weight: 650;
+
+        .sub {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 220px;
+          padding-top: 20px;
+          text-align: center;
+          font-size: 16px;
+
+          li {
+            a {
+              display: flex;
+              padding: 10px 0;
+              justify-content: center;
+
+              span::after {
+                content: "";
+                display: block;
+                width: calc(100% + 20px);
+                margin-left: -10px;
+                height: 2px;
+                background-color: #222;
+                transform: scaleX(0);
+                transition: transform 0.25s ease;
+              }
+
+              &:hover {
+                span::after {
+                  transform: scaleX(1);
+                }
+              }
+            }
+          }
+        }
+
+        &:hover {
+          .sub {
+            display: block;
+          }
+        }
       }
     }
   }
@@ -127,12 +185,14 @@ body {
     border-bottom: 1px solid #444;
   }
 }
+
 .content {
   display: flex;
   align-items: center;
   width: 100%;
   border-bottom: 1px solid #444;
 }
+
 .txt-box {
   font-family: "Pretendard";
   color: #fff;
@@ -142,6 +202,7 @@ body {
   width: 56%;
   box-sizing: border-box;
 }
+
 .desc {
   font-family: "Pretendard";
   font-size: 28px;
@@ -159,6 +220,7 @@ body {
     font-size: 24px;
   }
 }
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -176,6 +238,7 @@ body {
     white-space: nowrap;
   }
 }
+
 .img-box {
   width: 44%;
   height: 500px;
@@ -189,19 +252,135 @@ body {
     object-fit: cover;
   }
 }
+
 .section02 {
   background-color: #000;
   padding: 200px 100px;
   color: #fff;
+
   .title-box {
     font-size: 40px;
     font-weight: 600;
+    padding-bottom: 60px;
   }
-  strong {
-    display: block;
-    font-size: 120px;
-    font-weight: 500;
-    font-family: "Pretendard";
-    padding-top: 260;
+
+  .text-box02 {
+    width: 100%;
+    overflow: hidden;
   }
+
+  .swiper-slide {
+    height: auto;
+  }
+
+  .border {
+    box-sizing: border-box;
+    border-left: 1px solid #444;
+    height: 600px;
+    padding: 0 35px;
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      display: block;
+      font-size: 120px;
+      font-weight: 500;
+      font-family: "Pretendard";
+      padding-top: -50px;
+    }
+
+    .desc {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-top: 10px;
+
+      h3 {
+        font-size: 40px;
+        font-weight: 500;
+        padding-top: 0;
+        margin-bottom: 100px;
+        margin-top: -30px;
+      }
+
+      p {
+        font-size: 24px;
+        line-height: 1.5;
+        padding: 0;
+        margin-top: 30px;
+      }
+    }
+  }
+}
+
+.section03 {
+  padding: 20px 30px;
+
+  .formula01,
+  .formula02 {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 150px;
+
+    .br-image01,
+    .br-image02,
+    .ex01,
+    .ex02 {
+      width: 50%;
+      box-sizing: border-box;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 780px;
+      object-fit: cover;
+    }
+  }
+
+  .ex01,
+  .ex02 {
+    padding: 0 50px;
+
+    h2 {
+      font-size: 70px;
+      font-weight: 750;
+      color: #000;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 45px;
+    }
+
+    p {
+      font-family: "Pretendard";
+      font-size: 25px;
+      font-weight: 500;
+      color: #000;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+  }
+  .br-image01 {
+    margin-right: 150px;
+  }
+  .br-image02 {
+    margin-left: -130px;
+  }
+  .formula02 {
+    margin-left: 130px;
+  }
+}
+
+.btn {
+  font-size: 25px;
+  font-weight: 00;
+  padding: 10px 10px;
+  font-family: "Pretendard";
+  display: inline-flex;
+  align-items: center;
+  border-radius: 100px;
+  border: 1px solid #333;
+  transform: translateY(50px);
 }
