@@ -21,6 +21,8 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 99;
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(0.5px);
 }
 .header::before {
   content: "";
@@ -343,12 +345,12 @@ body {
   margin-left: -120px;
 }
 .section03 .formula02 {
-  margin-left: 130px;
+  transform: translateX(70px);
 }
 .section03 .btn {
-  font-size: 25px;
+  font-size: 16px;
   font-weight: 400;
-  padding: 10px 10px;
+  padding: 10px 30px;
   font-family: "Pretendard";
   display: inline-flex;
   align-items: center;
